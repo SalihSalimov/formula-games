@@ -1,0 +1,80 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="oyun.gd" id="1"]
+
+[sub_resource type="FastNoiseLite" id="BulutGurultu"]
+frequency = 0.0045
+fractal_octaves = 5
+fractal_gain = 0.55
+seed = 4
+
+[sub_resource type="Gradient" id="BulutRenk"]
+offsets = PackedFloat32Array(0.5, 0.8)
+colors = PackedColorArray(0, 0, 0, 1, 0.75, 0.76, 0.78, 1)
+
+[sub_resource type="NoiseTexture2D" id="Bulut"]
+width = 2048
+height = 1024
+seamless = true
+noise = SubResource("BulutGurultu")
+color_ramp = SubResource("BulutRenk")
+
+[sub_resource type="ProceduralSkyMaterial" id="Gok"]
+sky_cover = SubResource("Bulut")
+sky_top_color = Color(0.16, 0.36, 0.68, 1)
+sky_horizon_color = Color(0.66, 0.77, 0.88, 1)
+sky_curve = 0.11
+sky_energy_multiplier = 1.15
+ground_bottom_color = Color(0.3, 0.33, 0.27, 1)
+ground_horizon_color = Color(0.66, 0.77, 0.88, 1)
+sun_angle_max = 28.0
+sun_curve = 0.09
+
+[sub_resource type="Sky" id="Sky"]
+sky_material = SubResource("Gok")
+
+[sub_resource type="Environment" id="Ortam"]
+background_mode = 2
+sky = SubResource("Sky")
+ambient_light_source = 3
+ambient_light_sky_contribution = 1.0
+ambient_light_energy = 0.9
+reflected_light_source = 2
+tonemap_mode = 3
+tonemap_exposure = 1.05
+tonemap_white = 6.0
+ssao_enabled = true
+ssao_radius = 1.4
+ssao_intensity = 1.6
+glow_enabled = true
+glow_intensity = 0.55
+glow_bloom = 0.04
+glow_hdr_threshold = 1.15
+fog_enabled = true
+fog_light_color = Color(0.68, 0.76, 0.85, 1)
+fog_density = 0.0006
+fog_aerial_perspective = 0.6
+fog_sky_affect = 0.0
+
+[node name="Oyun" type="Node3D"]
+script = ExtResource("1")
+
+[node name="Ortam" type="WorldEnvironment" parent="."]
+environment = SubResource("Ortam")
+
+[node name="Gunes" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.78, -0.5, 0.04)
+light_color = Color(1, 0.96, 0.9, 1)
+light_energy = 1.55
+light_angular_distance = 0.6
+shadow_enabled = true
+shadow_bias = 0.04
+shadow_normal_bias = 1.2
+directional_shadow_mode = 2
+directional_shadow_blend_splits = true
+directional_shadow_max_distance = 260.0
+
+[node name="Kamera" type="Camera3D" parent="."]
+current = true
+near = 0.1
+fov = 65.0

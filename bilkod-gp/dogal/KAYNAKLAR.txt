@@ -1,0 +1,8 @@
+Bu klasördeki hazır dokular ve ağaçlar:
+- asfalt_*.jpg: Poly Haven "Asphalt Track" (Dimitrios Savva), CC0. https://polyhaven.com/a/asphalt_track
+- cim_*.png: Terrain3D örnek dokusu ground037 (TokisanGames/Terrain3D deposu, demo/assets/textures). Doku aslen ambientCG "Ground037", CC0. Depo lisansı MIT.
+- agac_/orta_/uzak_fir_sapling_*.res: Poly Haven "Fir Sapling", CC0. https://polyhaven.com/a/fir_sapling
+- agac_/orta_/uzak_pine_sapling_small_*.res: Poly Haven "Pine Sapling Small", CC0. https://polyhaven.com/a/pine_sapling_small
+- agac_/orta_/uzak_island_tree_02.res: Poly Haven "Island Tree 02", CC0. https://polyhaven.com/a/island_tree_02
+Ağaçlar f1-dersi/araclar/agac_hazirla.gd ile oyuna hazırlandı: her ağacın yakın (agac_), orta (orta_) ve uzak (uzak_) hali var,
+dokular doku_*.res dosyalarında ortak. Yapraklar 2 üçgenlik baklavalara indirildi, uzak hallerde seyreltilip büyütüldü.

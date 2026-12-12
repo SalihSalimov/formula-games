@@ -1,0 +1,16 @@
+.godot/
+.DS_Store
+*.import
+*.mp4
+*.mov
+*.zip
+*.pck
+*.blend*
+*.exe
+*.app/
+cikti/
+export_credentials.cfg
+/bilkod-gp/modeller/*.png
+/bilkod-gp/modeller/*.jpg
+/f1-dersi/*.uid
+/f1-dersi/testler/*.uid
