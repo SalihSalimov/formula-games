@@ -39,7 +39,7 @@ func _init() -> void:
 		if kuyruk.size() > int(gecikme / dt):
 			kullan = kuyruk.pop_front()
 		# Direksiyon gecikmenin üçte biriyle, gaz ve fren tam gecikmeyle gelir.
-		var dir_tus: float = kuyruk[maxi(kuyruk.size() - 1 - int(gecikme / dt / 3.0), 0)][2]
+		var dir_tus: float = istek if kuyruk.is_empty() else kuyruk[maxi(kuyruk.size() - 1 - int(gecikme / dt / 3.0), 0)][2]
 		g.uygula(f, kullan[0], kullan[1], dir_tus, false, dt, true)
 		var once := f.s_konum()
 		f.adim(dt)
